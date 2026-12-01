@@ -61,10 +61,19 @@ Now that you have your real Vercel URL, tell your backend to allow CORS requests
 - Confirm `client/vercel.json` exists in your repo with:
   ```json
   {
+    "framework": "vite",
+    "buildCommand": "npm run build",
+    "outputDirectory": "dist",
     "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
   }
   ```
 - Redeploy on Vercel if you added it after the first deploy.
+
+### 3. Build Error: `No Output Directory named "public" found` (`STATIC_BUILD_NO_OUT_DIR`)
+- This happens if Vercel's **Framework Preset** is set to **Other** instead of **Vite**, so it looks for `public` instead of `dist`.
+- Fix it in two places:
+  1. In Vercel **Project Settings -> Build & Deployment**, set **Framework Preset** to **Vite** (and **Output Directory** to `dist`), **or**
+  2. Keep `"framework": "vite"` and `"outputDirectory": "dist"` in `client/vercel.json` (already included in this repo) and redeploy.
 
 ### 3. CORS Error in Browser Console (`Access-Control-Allow-Origin`)
 - Your Render `CLIENT_URL` does not match your Vercel URL.
