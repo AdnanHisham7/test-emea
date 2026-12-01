@@ -313,7 +313,7 @@ export default function ItemForm({
               <img
                 src={imageUrl}
                 alt="Preview"
-                className="h-16 w-16 rounded-lg border border-slate-200 object-cover"
+                className="h-16 w-16 rounded-lg border border-slate-200 object-contain"
               />
               <button
                 type="button"
