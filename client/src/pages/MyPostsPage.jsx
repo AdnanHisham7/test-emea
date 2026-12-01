@@ -91,6 +91,7 @@ export default function MyPostsPage() {
             Editing: {editingItem.title}
           </h2>
           <ItemForm
+            key={editingItem._id}
             initialData={editingItem}
             submitLabel="Save Changes"
             onSubmit={handleUpdate}

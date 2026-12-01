@@ -49,9 +49,8 @@ export default function ItemForm({
     try {
       const formData = new FormData();
       formData.append('image', file);
-      const res = await api.post('/upload', formData, {
-        headers: { 'Content-Type': 'multipart/form-data' },
-      });
+      // Let Axios/browser automatically set multipart/form-data with the boundary
+      const res = await api.post('/upload', formData);
       setImageUrl(res.data.imageUrl);
     } catch (err) {
       setError(
